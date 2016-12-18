@@ -25,7 +25,7 @@ class Handshake {
     val kdf: KDF2BytesGenerator = new KDF2BytesGenerator(new SHA256Digest)
     val mac: HMac = new HMac(new SHA256Digest)
     val hash: SHA256Digest = new SHA256Digest
-    val aes: BufferedBlockCipher = new BufferedBlockCipher(new SICBlockCipher(AESFastEngine))
+    val aes: BufferedBlockCipher = new BufferedBlockCipher(new SICBlockCipher(new AESFastEngine))
 
 
     val params = SECNamedCurves.getByName("secp256k1")
