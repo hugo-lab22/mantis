@@ -9,7 +9,7 @@ import org.scalatest.prop.PropertyChecks
 import scala.util.Random
 
 class MptNodeStorageSuite extends FunSuite with PropertyChecks with ObjectGenerators {
-  test("NodeStorage insert") {
+  test("MptNodeStorage insert") {
     forAll(Gen.listOf(nodeGen)){ unfilteredMptNodes =>
       val mptNodes = unfilteredMptNodes.distinct
       val initialNodeStorage = new MptNodeStorage(EphemDataSource())
@@ -24,7 +24,7 @@ class MptNodeStorageSuite extends FunSuite with PropertyChecks with ObjectGenera
     }
   }
 
-  test("NodeStorage delete") {
+  test("MptNodeStorage delete") {
     forAll(Gen.listOf(nodeGen)){ unfilteredMptNodes =>
       val mptNodes = unfilteredMptNodes.distinct
 
